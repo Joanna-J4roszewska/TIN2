@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden; /* Zapobiega przewijaniu na boki przy wysuwanym menu */
+}
+
+header img {
+    height: 100px;
+    display: block;
+    margin: 10px auto;
+}
+
+/* NAWIGACJA GLOWNA (Desktop) */
+nav {
+    padding: 1rem;
+    display: flex;
+    justify-content: center; 
+    background-color: #111;
+    position: relative;
+    z-index: 10;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    position: relative;
+}
+
+nav li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 1.5em;
+    background-color: #555;
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 18px;
+    color: #ff0000;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: aquamarine;
+}
+
+
+.ham-menu {
+    display: none; /* ZMIANA: Domyslnie ukryty na komp */
+    height: 40px;
+    width: 45px;
+    margin-left: auto;
+    position: relative;
+    cursor: pointer; 
+    z-index: 101; 
+}
+
+.ham-menu span {
+    height: 5px;
+    width: 100%;
+    background-color: aquamarine;
+    border-radius: 10px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: .3s ease;
+}
+
+.ham-menu span:nth-child(1) { top: 10%; }
+.ham-menu span:nth-child(2) { top: 45%; }
+.ham-menu span:nth-child(3) { top: 80%; }
+
+/* Animacja hamburgeraaa eksperyment wot */
+.ham-menu.active span:nth-child(1) {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.ham-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+.ham-menu.active span:nth-child(3) {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* MENU BOCZNE (MOBILE) */
+.off-screen-menu {
+    background-color: rgba(17, 17, 17, 0.95);
+    height: 100vh;
+    width: 100%;
+    max-width: 300px; 
+    position: fixed;
+    top: 0;
+    right: -300px; /* DomySlnie niewidoczna (poza ekranem) */
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: .4s ease;
+}
+
+.off-screen-menu.active {
+    right: 0; 
+}
+
+.off-screen-menu ul {
+    list-style: none;
+    padding: 0;
+    font-size: 2rem;
+    color: white;
+    display: flex;
+    flex-direction: column; /* Upewnienie sieee ze sa pionowo */
+    gap: 20px;
+}
+
+
+.article {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 30px;
+    background-color: #f7ecf6;
+}
+
+@media (max-width: 800px) {
+    .article {
+        grid-template-columns: 1fr; 
+    }
+
+    nav ul {
+        display: none; /* ZMIANA: Ukrywamy poziome menu na malym ekranie */
+    }
+
+    .ham-menu {
+        display: block; /* ZMIANA: Pokazujemy hamburgera na malym ekranie */
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #000;
+    color: white;
+}
+
